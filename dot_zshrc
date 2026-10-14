@@ -84,9 +84,9 @@ alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo
 # 代理配置
 # =============================================
 export http_proxy=http://10.140.24.177:3128
-export https_proxy=http://10.140.15.68:3128
+export https_proxy=http://10.3.4.34:3128
 export HTTP_PROXY=http://10.140.24.177:3128
-export HTTPS_PROXY=http://10.140.15.68:3128
+export HTTPS_PROXY=http://10.3.4.34:3128
 export no_proxy=localhost,127.0.0.1,::1
 export NO_PROXY=localhost,127.0.0.1,::1
 
