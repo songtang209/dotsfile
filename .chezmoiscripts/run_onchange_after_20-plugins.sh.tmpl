@@ -1,0 +1,23 @@
+#!/bin/sh
+# tmux 配置 SHA-256: {{ include "dot_tmux.conf" | sha256sum }}
+set -eu
+
+# 保留已有目录及本地改动。Git 在克隆失败后会清理新建的目录。
+install_plugin() {
+    if [ ! -e "$2" ] && [ ! -L "$2" ]; then
+        git clone --depth 1 "https://github.com/$1.git" "$2"
+    fi
+}
+
+zsh_dir="${ZSH:-$HOME/.oh-my-zsh}"
+custom_dir="${ZSH_CUSTOM:-$zsh_dir/custom}"
+install_plugin ohmyzsh/ohmyzsh "$zsh_dir"
+for name in zsh-autosuggestions zsh-syntax-highlighting; do
+    install_plugin "zsh-users/$name" "$custom_dir/plugins/$name"
+done
+
+# 直接从 tmux 配置读取 TPM 和插件列表，不需要启动 tmux 服务器。
+awk -F"'" '/^set -g @plugin / {print $2}' "$HOME/.tmux.conf" |
+while IFS= read -r repo; do
+    install_plugin "$repo" "$HOME/.tmux/plugins/${repo##*/}"
+done

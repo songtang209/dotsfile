@@ -1,0 +1,4 @@
+# 仅在已配置内部 npm 源和访问权限的工作机器上手动安装。
+npm "@xhs/codewiz-cc"
+npm "@xhs/codewiz"
+npm "@xhs/xhs-login-cli"

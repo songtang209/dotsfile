@@ -1,18 +1,15 @@
-# Download with resuming and segmented downloading
 brew "aria2"
-# Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
-# More intuitive version of du in rust
 brew "dust"
-# Simple, fast and user-friendly alternative to find
+brew "eza"
 brew "fd"
-# Command-line fuzzy finder written in Go
 brew "fzf"
-# Terminal multiplexer
+brew "git-lfs"
+brew "node"
+brew "starship"
 brew "tmux"
-# Shell extension to navigate your filesystem faster
+brew "wget"
 brew "zoxide"
-npm "@xhs/codewiz-cc"
-npm "@xhs/codewiz"
-npm "@xhs/xhs-login-cli"
+brew "zsh"
+
 npm "corepack"

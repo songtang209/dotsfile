@@ -1,0 +1,37 @@
+#!/bin/bash
+# Brewfile SHA-256: {{ include "Brewfile" | sha256sum }}
+set -eu
+
+if [ "$(id -u)" = 0 ]; then
+    echo '跳过 Homebrew 安装。请用普通用户运行 brew bundle --file="$HOME/Brewfile"，或使用系统包管理器。' >&2
+    exit 0
+fi
+
+find_brew() {
+    for candidate in "$(command -v brew || true)" /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+        if [ -x "$candidate" ]; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+if ! brew_bin=$(find_brew); then
+    # 同时更新版本和校验值，避免执行不完整或被替换的安装脚本。
+    revision=d8ffea0653ca1f246393a66aeea69383e61ebdeb
+    sha256=1a3e980f037257256f665a6dd3a67091d6f760e62459ea73c1bbd2e454c6530b
+    installer=$(mktemp)
+    trap 'rm -f "$installer"' EXIT
+    curl -fsSL "https://raw.githubusercontent.com/Homebrew/install/$revision/install.sh" -o "$installer"
+    if command -v sha256sum >/dev/null; then
+        echo "$sha256  $installer" | sha256sum -c -
+    else
+        echo "$sha256  $installer" | shasum -a 256 -c -
+    fi
+    NONINTERACTIVE=1 /bin/bash "$installer"
+    brew_bin=$(find_brew)
+fi
+
+eval "$("$brew_bin" shellenv bash)"
+"$brew_bin" bundle --file="$HOME/Brewfile" --no-upgrade
